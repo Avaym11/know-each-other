@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import { CATEGORIES } from '../data/questions';
 import { getUserData } from '../services/db';
+import shinchanAnim from '../assets/shinchan.json';
+
+const SHINCHAN_SRC = shinchanAnim?.assets?.[0]?.p || '';
 
 export default function WelcomePage() {
   const navigate = useNavigate();
@@ -28,11 +31,7 @@ export default function WelcomePage() {
 
   const handleSelect = (catId) => {
     setCategory(catId);
-    if (completedMap[catId]) {
-      navigate('/partner');
-    } else {
-      navigate('/my-answers');
-    }
+    navigate(completedMap[catId] ? '/partner' : '/my-answers');
   };
 
   return (
@@ -45,6 +44,13 @@ export default function WelcomePage() {
       </div>
 
       <div className="genz-hero">
+        <div className="shinchan-stage" aria-label="Animated Shinchan">
+          <div className="shinchan-shadow" />
+          <span className="shinchan-sparkle sp-1">✦</span>
+          <span className="shinchan-sparkle sp-2">✦</span>
+          <span className="shinchan-sparkle sp-3">✦</span>
+          <img className="shinchan-img" src={SHINCHAN_SRC} alt="Shinchan" />
+        </div>
         <span className="sticker sticker-1">✨ VIBE CHECK</span>
         <h1 className="genz-welcome">WELCOME</h1>
         <span className="sticker sticker-2">NO CAP 🫶</span>

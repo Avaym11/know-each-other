@@ -253,18 +253,89 @@ input:focus {
   padding: 24px 10px 10px;
 }
 
+.shinchan-stage {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 4px;
+}
+
+.shinchan-img {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  height: 84%;
+  width: auto;
+  transform-origin: 50% 92%;
+  animation: shinchanHop 1s ease-in-out infinite;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+  user-select: none;
+}
+
+.shinchan-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 60px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(8, 5, 20, 0.65);
+  animation: shadowPulse 1s ease-in-out infinite;
+}
+
+.shinchan-sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: twinkle 1s ease-in-out infinite;
+}
+
+.sp-1 { top: 18%; left: 10%; color: #ff4d8d; font-size: 18px; animation-delay: 0s; }
+.sp-2 { top: 10%; right: 6%; color: #fbbf24; font-size: 22px; animation-delay: 0.25s; }
+.sp-3 { top: 52%; right: 8%; color: #22d3ee; font-size: 16px; animation-delay: 0.5s; }
+
+@keyframes shinchanHop {
+  0%, 100% { transform: translateX(-50%) translateY(0px) scale(1.03, 0.96) rotate(-4deg); }
+  50% { transform: translateX(-50%) translateY(-14px) scale(0.97, 1.04) rotate(5deg); }
+}
+
+@keyframes shadowPulse {
+  0%, 100% { transform: translateX(-50%) scale(1.05, 1); opacity: 0.42; }
+  50% { transform: translateX(-50%) scale(0.74, 0.85); opacity: 0.18; }
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0.45; }
+  50% { transform: scale(1.1) rotate(90deg); opacity: 1; }
+}
+
 .genz-welcome {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(3rem, 11vw, 5.4rem);
+  font-size: clamp(2.1rem, 8.5vw, 4.1rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
-  background: linear-gradient(90deg, #ff4d8d 0%, #fbbf24 50%, #22d3ee 100%);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  padding: 0 6px;
+  max-width: 100%;
+  background: linear-gradient(90deg, #ff4d8d 0%, #fbbf24 35%, #22d3ee 70%, #ff4d8d 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 8px 28px rgba(255, 77, 141, 0.35));
   margin: 8px 0 14px;
+  animation:
+    welcomePop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
+    gradientFlow 4s linear infinite;
+}
+
+@keyframes welcomePop {
+  0% { opacity: 0; transform: translateY(18px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
 }
 
 .sticker {
@@ -671,3 +742,4 @@ input:focus {
     grid-template-columns: 1fr;
   }
 }
+
